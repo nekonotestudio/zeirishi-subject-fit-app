@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>税理士試験 科目相性診断</title>
+    <meta name="description" content="税理士試験の科目選び、受講形態、生活に合った勉強時間の作り方を診断するミニアプリ。">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#diagnosis" aria-label="税理士試験 科目相性診断">
+        <span class="brand-mark">税</span>
+        <span>
+          <span class="brand-name">税理士試験 科目相性診断</span>
+          <span class="brand-line">Subject Fit Navigator</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="メイン">
+        <a href="#diagnosis">診断</a>
+        <a href="#subjects">科目一覧</a>
+        <a href="#study">時間づくり</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="workspace" id="diagnosis">
+        <div class="intro-panel">
+          <div class="intro-copy">
+            <p class="eyebrow">迷う前に、相性を見る</p>
+            <h1>税理士試験の「最初の一科目」を、生活ごと診断。</h1>
+            <p>
+              計算が苦手、理論暗記がつらい、仕事が繁忙期で時間が読めない。
+              そんな現実込みで、科目・受講形態・勉強時間の作り方を提案します。
+            </p>
+            <p class="token-note">
+              ちなみにトークン消費は、このアプリを作っている今はこの会話側です。
+              完成した静的アプリを開いて使うだけなら、AI APIを呼ばない限り追加トークンは使いません。
+            </p>
+          </div>
+          <img src="assets/hero-ai-tax-office.png" alt="税務と会計を扱うAIオフィスのイメージ">
+        </div>
+
+        <section class="diagnosis-card" aria-labelledby="form-title">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">12 questions</p>
+              <h2 id="form-title">あなたの条件</h2>
+            </div>
+            <button class="ghost-button" type="button" id="resetButton">リセット</button>
+          </div>
+
+          <form id="quizForm" class="quiz-form">
+            <fieldset>
+              <legend>今の立場</legend>
+              <div class="choice-grid">
+                <label><input type="radio" name="role" value="tax_assistant" checked> 税理士事務所・補佐</label>
+                <label><input type="radio" name="role" value="accounting"> 一般経理・財務</label>
+                <label><input type="radio" name="role" value="student"> 学生</label>
+                <label><input type="radio" name="role" value="home"> 家事・育児中心</label>
+                <label><input type="radio" name="role" value="career_change"> 異業種・転職準備</label>
+              </div>
+            </fieldset>
+
+            <div class="form-grid">
+              <label>
+                週に確保できる勉強時間
+                <select name="hours">
+                  <option value="low">5時間未満</option>
+                  <option value="mid" selected>5から12時間</option>
+                  <option value="high">13から20時間</option>
+                  <option value="very_high">21時間以上</option>
+                </select>
+              </label>
+              <label>
+                試験までの気持ち
+                <select name="pace">
+                  <option value="gentle">まず生活に乗せたい</option>
+                  <option value="steady" selected>1科目ずつ堅実に</option>
+                  <option value="aggressive">今年から強めに攻めたい</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset>
+              <legend>得意・苦手</legend>
+              <div class="slider-list">
+                <label>
+                  <span>計算への抵抗感</span>
+                  <input type="range" name="calc" min="1" max="5" value="3">
+                  <output>ふつう</output>
+                </label>
+                <label>
+                  <span>理論暗記への抵抗感</span>
+                  <input type="range" name="theory" min="1" max="5" value="3">
+                  <output>ふつう</output>
+                </label>
+                <label>
+                  <span>ひとりで継続する力</span>
+                  <input type="range" name="self" min="1" max="5" value="3">
+                  <output>ふつう</output>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>学習環境</legend>
+              <div class="choice-grid">
+                <label><input type="checkbox" name="context" value="busy_season"> 繁忙期が重い</label>
+                <label><input type="checkbox" name="context" value="commute"> 通勤・移動時間がある</label>
+                <label><input type="checkbox" name="context" value="family"> 家族予定で時間が細切れ</label>
+                <label><input type="checkbox" name="context" value="school_near"> 通学できる学校が近い</label>
+                <label><input type="checkbox" name="context" value="budget"> 受講料は抑えたい</label>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+
+        <aside class="result-panel" aria-live="polite">
+          <div class="result-summary">
+            <p class="eyebrow">Result</p>
+            <h2 id="resultTitle">簿記論から着地する安定型</h2>
+            <p id="resultLead"></p>
+          </div>
+
+          <div class="recommendation">
+            <h3>おすすめ科目</h3>
+            <div id="subjectResults" class="subject-results"></div>
+          </div>
+
+          <div class="recommendation two-column">
+            <div>
+              <h3>受講形態</h3>
+              <p id="courseResult"></p>
+            </div>
+            <div>
+              <h3>時間の作り方</h3>
+              <p id="timeResult"></p>
+            </div>
+          </div>
+
+          <div class="warnings" id="warnings"></div>
+        </aside>
+      </section>
+
+      <section class="subject-section" id="subjects">
+        <div class="section-heading">
+          <p class="eyebrow">Subjects</p>
+          <h2>科目のざっくり相性メモ</h2>
+          <p>正式な受験科目は国税庁の公表情報を基準にしつつ、ここでは初学者の科目選びに必要な「肌感」を整理しています。</p>
+        </div>
+        <div class="subject-grid" id="subjectCards"></div>
+      </section>
+
+      <section class="study-section" id="study">
+        <div class="section-heading">
+          <p class="eyebrow">Study design</p>
+          <h2>生活別の時間づくり</h2>
+        </div>
+        <div class="study-grid">
+          <article>
+            <h3>税理士補佐・会計事務所</h3>
+            <p>繁忙期は新規論点を減らし、朝の計算30分と夜の理論音読15分で維持。閑散期に答練量を積む設計が向きます。</p>
+          </article>
+          <article>
+            <h3>一般経理・財務</h3>
+            <p>月次締めの前後を軽くし、締め後の数日を厚くします。実務とつながる消費税法・法人税法は理解の足場を作りやすいです。</p>
+          </article>
+          <article>
+            <h3>家事・育児中心</h3>
+            <p>まとまった時間を待たず、15分単位の理論カードと短い計算パックを固定。通信でも週1回の提出日を作ると崩れにくいです。</p>
+          </article>
+          <article>
+            <h3>学生・転職準備</h3>
+            <p>時間が取れる時期は会計科目を集中的に進めやすいです。独学は安く見えますが、初年度は教材選びで迷う時間が一番高くつきがちです。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>税理士試験 科目相性診断</p>
+      <p>診断結果は学習設計の目安です。受験資格・科目制限・日程は必ず<a href="https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/gaiyo/gaiyou.htm" target="_blank" rel="noreferrer">国税庁の公式情報</a>で確認してください。</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
